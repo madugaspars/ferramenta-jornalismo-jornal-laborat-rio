@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otimizador de Redes Sociais - Jornalismo</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h2 { color: #007bff; font-size: 1.2rem; margin-top: 0; }
+        textarea { width: 100%; height: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .box { background: #f8f9fa; padding: 10px; border-radius: 6px; border-left: 4px solid #007bff; }
+        .box label { font-size: 0.75rem; font-weight: bold; display: block; color: #555; }
+        .num { font-size: 1.1rem; font-weight: bold; }
+        .erro { color: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📱 Otimizador de Redes (Nieman 2026)</h2>
+    <p style="font-size: 0.85rem; color: #666;">Verifique se seu texto cabe nas principais plataformas:</p>
+    
+    <textarea id="texto" placeholder="Digite seu título ou legenda..." oninput="contar()"></textarea>
+
+    <div class="grid">
+        <div class="box">
+            <label>Google SEO</label>
+            <span id="c1" class="num">0</span> / 60
+        </div>
+        <div class="box">
+            <label>X (Twitter)</label>
+            <span id="c2" class="num">0</span> / 280
+        </div>
+        <div class="box">
+            <label>Instagram</label>
+            <span id="c3" class="num">0</span> / 2200
+        </div>
+        <div class="box" style="border-left-color: #28a745;">
+            <label>Total Caracteres</label>
+            <span id="c4" class="num">0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function contar() {
+        const t = document.getElementById('texto').value.length;
+        document.getElementById('c4').innerText = t;
+        document.getElementById('c1').innerText = t;
+        document.getElementById('c1').className = t > 60 ? "num erro" : "num";
+        document.getElementById('c2').innerText = t;
+        document.getElementById('c2').className = t > 280 ? "num erro" : "num";
+        document.getElementById('c3').innerText = t;
+        document.getElementById('c3').className = t > 2200 ? "num erro" : "num";
+    }
+</script>
+
+</body>
+</html>
